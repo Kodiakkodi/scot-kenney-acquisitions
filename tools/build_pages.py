@@ -32,7 +32,7 @@ def P(r, key):
     v = IMG[key]
     return v if v.startswith("http") else r + v
 
-NAV = [("Home", ""), ("Approach", "approach/"), ("Property Focus", "property-focus/"), ("About", "about/"), ("Contact", "contact/")]
+NAV = [("Home", ""), ("Approach", "approach/"), ("Property Focus", "property-focus/"), ("Current Projects", "current-projects/"), ("About", "about/"), ("Contact", "contact/")]
 
 MARK = """<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40h40"/><path d="M8 40V26h7v14"/><path d="M18 40V18h8v22"/><path d="M29 40V12h8v28"/><path d="M33 12V5"/><path d="M33 7l6 3-6 3"/><path d="M11 30h1M11 34h1M21 23h2M21 28h2M21 33h2M32 18h2M32 24h2M32 30h2M32 36h2"/></g></svg>"""
 ARROW = """<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
@@ -60,7 +60,7 @@ def head(r, title, desc, current):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}css/style.css?v=6">
+<link rel="stylesheet" href="{r}css/style.css?v=7">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -103,6 +103,7 @@ def foot(r):
           <li><a href="{r if r else './'}">Home</a></li>
           <li><a href="{r}approach/">Approach</a></li>
           <li><a href="{r}property-focus/">Property Focus</a></li>
+          <li><a href="{r}current-projects/">Current Projects</a></li>
           <li><a href="{r}about/">About</a></li>
           <li><a href="{r}contact/">Contact</a></li>
           <li><a href="https://scotkenneyacquisitions.com/sms-sign-up/">SMS Sign-Up</a></li>
@@ -193,6 +194,36 @@ def home():
       <p class="eyebrow">How We Create Value</p>
       <h2>We look beyond the listing</h2>
       <p class="lead">We look beyond the listing to examine property economics, overlooked revenue opportunities, physical improvements, positioning, operations, and realistic exit options. Each project requires independent due diligence and a sound execution plan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section home-projects" id="current-projects">
+  <div class="wrap">
+    <div class="home-projects-head">
+      <div>
+        <p class="eyebrow">Current Projects</p>
+        <h2>Music and community retreats</h2>
+      </div>
+      <a class="btn btn-outline" href="current-projects/">View current projects {ARROW}</a>
+    </div>
+    <div class="home-projects-grid">
+      <a class="focus-card home-project" href="current-projects/#desert-lavender-retreat">
+        <div class="img"><img src="images/desert-lavender-retreat-dusk.jpg" width="1600" height="893" alt="Conceptual rendering of Desert Lavender Retreat at dusk" loading="lazy"><span class="img-tag">Conceptual rendering</span></div>
+        <div class="body">
+          <p class="eyebrow">In Development</p>
+          <h3>Desert Lavender Retreat</h3>
+          <p>Phoenix, Arizona area</p>
+        </div>
+      </a>
+      <a class="focus-card home-project" href="current-projects/#blackfoot-lavender-retreat">
+        <div class="img"><img src="images/blackfoot-lavender-retreat-aerial.jpg" width="1024" height="576" alt="Aerial view of the Blackfoot Lavender Retreat property in Blackfoot, Idaho" loading="lazy"></div>
+        <div class="body">
+          <p class="eyebrow">Completed Prototype, For Sale</p>
+          <h3>Blackfoot Lavender Retreat</h3>
+          <p>Blackfoot, Idaho</p>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -564,6 +595,86 @@ def desert_lavender_retreat():
 '''
     return h + body + foot(r)
 
+# ----------------------------------------------------------------------------- CURRENT PROJECTS
+def current_projects():
+    r = "../"
+    h = head(r, 'Current Projects', 'Explore the current projects of Scot Kenney Acquisitions: Desert Lavender Retreat in the Phoenix, Arizona area and Blackfoot Lavender Retreat in Blackfoot, Idaho.', "current-projects/")
+    body = '''
+<section class="page-head plain">
+  <div class="wrap">
+    <p class="eyebrow">Scot Kenney Acquisitions</p>
+    <h1 style="max-width:none">Current Projects</h1>
+    <p class="lead" style="margin:0">Explore the current projects of Scot Kenney Acquisitions, from a music and community retreat in development near Phoenix, Arizona, to the completed prototype in Blackfoot, Idaho.</p>
+  </div>
+</section>
+
+<section class="section cp-section" id="desert-lavender-retreat" aria-labelledby="cp-desert-title">
+  <div class="wrap">
+    <div class="cp-project">
+      <figure class="feature">
+        <div class="cp-media" style="aspect-ratio:1600 / 893"><img src="../images/desert-lavender-retreat-dusk.jpg" width="1600" height="893" alt="Conceptual rendering of Desert Lavender Retreat at dusk, with boutique cabanas, a lantern-lit pool and waterfall, outdoor dining, and a live music stage" fetchpriority="high"></div>
+        <figcaption>Conceptual rendering</figcaption>
+      </figure>
+      <div>
+        <p class="cp-status">In Development</p>
+        <h2 id="cp-desert-title">Desert Lavender Retreat</h2>
+        <p class="cp-location">Phoenix, Arizona area</p>
+        <p>Desert Lavender Retreat is a music and community retreat that Scot Kenney Acquisitions is developing in the Phoenix, Arizona area. Plans include boutique cabanas, a bronze steel event barn, Class A RV sites, live music, and a swimming pool and gardens.</p>
+        <div class="btn-row cp-buttons">
+          <a class="btn btn-primary" href="../desert-lavender-retreat/">Learn more __ARROW__</a>
+          <a class="btn btn-outline" href="https://desertlavenderretreat.com/">Visit DesertLavenderRetreat.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint cp-section" id="blackfoot-lavender-retreat" aria-labelledby="cp-blackfoot-title">
+  <div class="wrap">
+    <div class="cp-project cp-flip">
+      <figure class="feature">
+        <div class="cp-media" style="aspect-ratio:1024 / 576"><img src="../images/blackfoot-lavender-retreat-aerial.jpg" width="1024" height="576" alt="Aerial view of the Blackfoot Lavender Retreat property in Blackfoot, Idaho" loading="lazy"></div>
+        <figcaption>Aerial view of Blackfoot Lavender Retreat</figcaption>
+      </figure>
+      <div>
+        <p class="cp-status">Completed Prototype · For Sale</p>
+        <h2 id="cp-blackfoot-title">Blackfoot Lavender Retreat</h2>
+        <p class="cp-location">Blackfoot, Idaho</p>
+        <p>Blackfoot Lavender Retreat is the smaller completed prototype of the Lavender Retreat concept.</p>
+        <p class="cp-address"><strong>359 Jim Road, Blackfoot, ID 83221</strong></p>
+        <ul class="cp-facts">
+          <li>4 bed / 2 bath</li>
+          <li>2,109 sq ft home</li>
+          <li>1.28 acres</li>
+          <li>45&times;70 ft bronze steel barn</li>
+        </ul>
+        <div class="cp-prices">
+          <p><strong>$550,000</strong> <span>as a residence</span></p>
+          <p><strong>$800,000</strong> <span>with licensing, branding and website</span></p>
+        </div>
+        <p>MLS #2190833</p>
+        <p><strong>Saturday open houses:</strong> 11 AM&ndash;3 PM MT, starting January 2, 2027.</p>
+        <div class="btn-row cp-buttons">
+          <a class="btn btn-primary" href="https://www.facebook.com/reel/1648602923229407/">Watch the video tour __ARROW__</a>
+          <a class="btn btn-outline" href="tel:+15304150778">Call or text Scot: 530-415-0778</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Get in Touch</h2>
+      <p style="max-width:none">To learn more, call or text Scot Kenney at <a href="tel:+15304150778" style="text-decoration:underline;text-underline-offset:3px;white-space:nowrap">530-415-0778</a> or visit our <a href="../contact/" style="text-decoration:underline;text-underline-offset:3px">contact page</a>.</p>
+    </div>
+    <a class="btn btn-light" href="../contact/">Contact Us __ARROW__</a>
+  </div>
+</section>
+'''
+    return h + body.replace("__ARROW__", ARROW) + foot(r)
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -579,6 +690,7 @@ if __name__ == "__main__":
     write("contact/index.html", contact())
     write("website-notice/index.html", notice())
     write("desert-lavender-retreat/index.html", desert_lavender_retreat())
+    write("current-projects/index.html", current_projects())
     write("404.html", not_found())
     # Retired URLs from the previous site -> new pages
     write("invest/index.html", redirect_page("../approach/", "Approach"))
@@ -587,7 +699,7 @@ if __name__ == "__main__":
     write("terms/index.html", redirect_page("../website-notice/", "Website Notice"))
     write("robots.txt", "User-agent: *" + chr(10) + "Allow: /" + chr(10) + "Sitemap: https://www.scotkenneyacquisitions.com/sitemap.xml" + chr(10))
     base = "https://www.scotkenneyacquisitions.com/"
-    urls = ["", "approach/", "property-focus/", "about/", "contact/", "website-notice/"]
+    urls = ["", "approach/", "property-focus/", "current-projects/", "about/", "contact/", "website-notice/"]
     NL = chr(10)
     sm = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL
     sm += "".join("  <url><loc>%s%s</loc></url>" % (base, u) + NL for u in urls) + "</urlset>" + NL
