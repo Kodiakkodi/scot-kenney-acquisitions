@@ -219,7 +219,7 @@ def home():
       <a class="focus-card home-project" href="current-projects/#blackfoot-lavender-retreat">
         <div class="img"><img src="images/blackfoot-lavender-retreat-aerial.jpg" width="1024" height="576" alt="Aerial view of the Blackfoot Lavender Retreat property in Blackfoot, Idaho" loading="lazy"></div>
         <div class="body">
-          <p class="eyebrow">Completed Prototype, For Sale</p>
+          <p class="eyebrow">Prototype Near Completion, For Sale</p>
           <h3>Blackfoot Lavender Retreat</h3>
           <p>Blackfoot, Idaho</p>
         </div>
@@ -604,7 +604,7 @@ def current_projects():
   <div class="wrap">
     <p class="eyebrow">Scot Kenney Acquisitions</p>
     <h1 style="max-width:none">Current Projects</h1>
-    <p class="lead" style="margin:0">Explore the current projects of Scot Kenney Acquisitions, from a music and community retreat in development near Phoenix, Arizona, to the completed prototype in Blackfoot, Idaho.</p>
+    <p class="lead" style="margin:0">Explore the current projects of Scot Kenney Acquisitions, from a music and community retreat in development near Phoenix, Arizona, to the near-completion prototype in Blackfoot, Idaho.</p>
   </div>
 </section>
 
@@ -637,10 +637,10 @@ def current_projects():
         <figcaption>Aerial view of Blackfoot Lavender Retreat</figcaption>
       </figure>
       <div>
-        <p class="cp-status">Completed Prototype · For Sale</p>
+        <p class="cp-status">Prototype Near Completion · For Sale</p>
         <h2 id="cp-blackfoot-title">Blackfoot Lavender Retreat</h2>
         <p class="cp-location">Blackfoot, Idaho</p>
-        <p>Blackfoot Lavender Retreat is the smaller completed prototype of the Lavender Retreat concept.</p>
+        <p>Blackfoot Lavender Retreat is the smaller prototype, near completion, of the Lavender Retreat concept.</p>
         <p class="cp-address"><strong>359 Jim Road, Blackfoot, ID 83221</strong></p>
         <ul class="cp-facts">
           <li>4 bed / 2 bath</li>
