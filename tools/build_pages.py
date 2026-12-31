@@ -105,6 +105,10 @@ def foot(r):
           <li><a href="{r}property-focus/">Property Focus</a></li>
           <li><a href="{r}about/">About</a></li>
           <li><a href="{r}contact/">Contact</a></li>
+          <li><a href="https://scotkenneyacquisitions.com/sms-sign-up/">SMS Sign-Up</a></li>
+          <li><a href="https://scotkenneyacquisitions.com/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="https://scotkenneyacquisitions.com/terms-and-conditions/">Terms &amp; Conditions</a></li>
+          <li><a href="https://scotkenneyacquisitions.com/desert-lavender-retreat/">Desert Lavender Retreat</a></li>
         </ul>
       </div>
       <div>
@@ -485,6 +489,81 @@ def not_found():
 """
     return page + body + foot(r)
 
+# ----------------------------------------------------------------------------- DESERT LAVENDER RETREAT
+def desert_lavender_retreat():
+    r = "../"
+    h = head(r, 'Desert Lavender Retreat', 'Desert Lavender Retreat is a music and community retreat that Scot Kenney Acquisitions is developing in the Phoenix, Arizona area.', "desert-lavender-retreat/")
+    body = '''
+<section class="page-head plain">
+  <div class="wrap">
+    <p class="eyebrow">Phoenix, Arizona Area</p>
+    <h1 style="max-width:none">Desert Lavender Retreat</h1>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:clamp(2.5rem, 5vw, 4.5rem)">
+  <div class="wrap">
+    <div class="grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow">In Development</p>
+        <h2>A destination for music, art, and community</h2>
+      </div>
+      <div>
+        <p class="lead">Desert Lavender Retreat is a music and community retreat that Scot Kenney Acquisitions is developing in the Phoenix, Arizona area.</p>
+        <p>The proposed destination is designed to bring together boutique accommodations, beautiful desert landscaping, live music, and private celebrations&mdash;a place for resort guests, local residents, and visitors to gather.</p>
+        <div class="btn-row" style="margin-top:1.8rem">
+          <a class="btn btn-primary" href="https://desertlavenderretreat.com/">Visit DesertLavenderRetreat.com <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <figure class="feature" style="margin-top:clamp(2.5rem, 5vw, 4rem)">
+      <div class="split-media" style="aspect-ratio:1600 / 893"><img src="../images/desert-lavender-retreat-dusk.jpg" width="1600" height="893" alt="Conceptual rendering of Desert Lavender Retreat at dusk, with boutique cabanas, a lantern-lit pool and waterfall, outdoor dining, and a live music stage" fetchpriority="high"><span class="img-tag">Conceptual rendering</span></div>
+      <figcaption>Conceptual rendering. Desert Lavender Retreat is in the site-selection and planning stage; all plans and amenities are preliminary and subject to change.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The Vision</p>
+      <h2>What we are planning</h2>
+    </div>
+    <div class="grid-3">
+      <article class="focus-card">
+        <div class="body"><h3>Boutique Cabanas</h3><p>Individually designed guest cabanas with rooftop decks, arranged around a landscaped swimming pool and gardens.</p></div>
+      </article>
+      <article class="focus-card">
+        <div class="body"><h3>Bronze Steel Event Barn</h3><p>A bronze steel event barn planned as the visual centerpiece, for live music, weddings, private celebrations, and corporate gatherings.</p></div>
+      </article>
+      <article class="focus-card">
+        <div class="body"><h3>Class A RV Sites</h3><p>Premium full-hookup Class A RV sites for Class A motor coaches, with access to resort amenities.</p></div>
+      </article>
+      <article class="focus-card">
+        <div class="body"><h3>Live Music</h3><p>Live bands, vocalists, and instrumentalists, with an outdoor music garden planned where permitted.</p></div>
+      </article>
+      <article class="focus-card">
+        <div class="body"><h3>Art, Culture &amp; Lifestyle</h3><p>Social clubs, art shows, cultural events, and wellness retreats for guests and visitors.</p></div>
+      </article>
+      <article class="focus-card">
+        <div class="body"><h3>Swimming Pool &amp; Gardens</h3><p>A central swimming pool, desert landscaping, fountains, walking paths, and outdoor gathering areas.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Get in Touch</h2>
+      <p style="max-width:none">To learn more, call or text Scot Kenney at <a href="tel:+15304150778" style="text-decoration:underline;text-underline-offset:3px;white-space:nowrap">530-415-0778</a> or visit our <a href="../contact/" style="text-decoration:underline;text-underline-offset:3px">contact page</a>.</p>
+    </div>
+    <a class="btn btn-light" href="https://desertlavenderretreat.com/">Visit DesertLavenderRetreat.com <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+'''
+    return h + body + foot(r)
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -499,6 +578,7 @@ if __name__ == "__main__":
     write("about/index.html", about())
     write("contact/index.html", contact())
     write("website-notice/index.html", notice())
+    write("desert-lavender-retreat/index.html", desert_lavender_retreat())
     write("404.html", not_found())
     # Retired URLs from the previous site -> new pages
     write("invest/index.html", redirect_page("../approach/", "Approach"))
